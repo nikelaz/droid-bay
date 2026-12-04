@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Background Job Queue for Email Sending</title>
+<style>
+:root {
+  --bg: #1d2021;
+  --surface: #282828;
+  --text: #ebdbb2;
+  --muted: #bdae93;
+  --border: #504945;
+  --accent: #83a598;
+  --kind: #fe8019;
+  --tag-bg: #3c3836;
+  --serif: ui-serif, serif;
+  --sans: system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.65;
+}
+main {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 56px 24px 96px;
+}
+header { margin-bottom: 40px; }
+.kind {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--kind);
+}
+h1 {
+  font-family: var(--serif);
+  font-size: 36px;
+  line-height: 1.2;
+  margin: 8px 0 12px;
+}
+.meta { color: var(--muted); font-size: 14px; }
+h2 {
+  font-family: var(--serif);
+  font-size: 24px;
+  margin: 48px 0 16px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+}
+.summary {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--accent);
+  border-radius: 6px;
+  padding: 8px 24px;
+}
+.summary p { margin: 16px 0; }
+ol.sources { list-style: none; counter-reset: source; margin: 0; padding: 0; }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  font-size: 14px;
+  margin: 16px 0;
+}
+th, td { text-align: left; padding: 8px 12px; border-bottom: 1px solid var(--border); }
+th { color: var(--muted); font-weight: 600; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+.pass { color: #b8bb26; font-weight: 600; }
+.fail { color: #fb4934; font-weight: 600; }
+.finding {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 20px 24px;
+  margin-bottom: 16px;
+}
+.finding h3 { font-family: var(--serif); font-size: 19px; margin: 0 0 8px; }
+.finding p { margin: 0 0 8px; }
+.finding p:last-child { margin-bottom: 0; }
+pre { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 16px; overflow-x: auto; }
+pre code { background: none; padding: 0; }
+code { font-family: ui-monospace, monospace; font-size: 13px; background: var(--tag-bg); padding: 1px 5px; border-radius: 3px; }
+@media print {
+  body { background: #fff; color: #000; }
+  .summary, .finding, table { border-color: #ccc; }
+  .finding { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="kind">Design Document</div>
+    <h1>Background Job Queue for Email Sending</h1>
+    <div class="meta">Status: Proposed · Written 2026-12-04</div>
+  </header>
+
+  <section>
+    <h2>Summary</h2>
+    <div class="summary">
+      <p>Sample summary. State the problem in one sentence, the recommended option, and the main reason for choosing it.</p>
+      <p>Sample second paragraph. State the biggest risk and what is still undecided.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Context and Problem</h2>
+    <p>Sample description of the situation, what is not working or missing, and why it matters now. Written for a reader who does not know the system.</p>
+  </section>
+
+  <section>
+    <h2>Goals and Non-goals</h2>
+    <table>
+      <tr><th>Goals</th><th>Non-goals</th></tr>
+      <tr><td>Sample goal: emails are sent reliably, even if the server restarts.</td><td>Sample non-goal: support for scheduled or recurring jobs.</td></tr>
+    </table>
+    <h2>Constraints</h2>
+    <p>Sample constraints such as existing infrastructure, team skills, deadlines and budget.</p>
+  </section>
+
+  <section>
+    <h2>Options Considered</h2>
+    <div class="finding">
+      <h3>Option A: Sample option name</h3>
+      <p>Plain-language description of how this option works.</p>
+      <p><strong>Pros:</strong> sample advantages.</p>
+      <p><strong>Cons:</strong> sample disadvantages.</p>
+    </div>
+    <div class="finding">
+      <h3>Option B: Sample option name</h3>
+      <p>Plain-language description of how this option works.</p>
+      <p><strong>Pros:</strong> sample advantages.</p>
+      <p><strong>Cons:</strong> sample disadvantages.</p>
+    </div>
+    <h2>Comparison</h2>
+    <table>
+      <tr><th>Criterion</th><th>Option A</th><th>Option B</th></tr>
+      <tr><td>Reliability</td><td>Sample rating</td><td>Sample rating</td></tr>
+      <tr><td>Complexity</td><td>Sample rating</td><td>Sample rating</td></tr>
+      <tr><td>Operational cost</td><td>Sample rating</td><td>Sample rating</td></tr>
+    </table>
+  </section>
+
+  <section>
+    <h2>Recommendation</h2>
+    <div class="finding">
+      <h3>Sample recommended option</h3>
+      <p>Why this option wins against the goals and constraints, and why the others lose.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Design</h2>
+    <p>Sample description of how the recommended option works: the main components, how data flows, and what changes in the existing system.</p>
+  </section>
+
+  <section>
+    <h2>Risks and Mitigations</h2>
+    <table>
+      <tr><th>Risk</th><th>Likelihood</th><th>Mitigation</th></tr>
+      <tr><td>Sample risk</td><td>Medium</td><td>Sample mitigation</td></tr>
+    </table>
+  </section>
+
+  <section>
+    <h2>Open Questions</h2>
+    <ol class="reading">
+      <li>Sample open question, and who can answer it.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Glossary</h2>
+    <table>
+      <tr><th>Term</th><th>Meaning</th></tr>
+      <tr><td>Sample term</td><td>Plain-language definition of a term used in this document.</td></tr>
+    </table>
+  </section>
+</main>
+</body>
+</html>

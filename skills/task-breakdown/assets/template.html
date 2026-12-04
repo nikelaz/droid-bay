@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Add CSV Export to the Reports Page</title>
+<style>
+:root {
+  --bg: #1d2021;
+  --surface: #282828;
+  --text: #ebdbb2;
+  --muted: #bdae93;
+  --border: #504945;
+  --accent: #83a598;
+  --kind: #fe8019;
+  --tag-bg: #3c3836;
+  --serif: ui-serif, serif;
+  --sans: system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.65;
+}
+main {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 56px 24px 96px;
+}
+header { margin-bottom: 40px; }
+.kind {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--kind);
+}
+h1 {
+  font-family: var(--serif);
+  font-size: 36px;
+  line-height: 1.2;
+  margin: 8px 0 12px;
+}
+.meta { color: var(--muted); font-size: 14px; }
+h2 {
+  font-family: var(--serif);
+  font-size: 24px;
+  margin: 48px 0 16px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+}
+.summary {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--accent);
+  border-radius: 6px;
+  padding: 8px 24px;
+}
+.summary p { margin: 16px 0; }
+ol.sources { list-style: none; counter-reset: source; margin: 0; padding: 0; }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  font-size: 14px;
+  margin: 16px 0;
+}
+th, td { text-align: left; padding: 8px 12px; border-bottom: 1px solid var(--border); }
+th { color: var(--muted); font-weight: 600; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+.pass { color: #b8bb26; font-weight: 600; }
+.fail { color: #fb4934; font-weight: 600; }
+.finding {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 20px 24px;
+  margin-bottom: 16px;
+}
+.finding h3 { font-family: var(--serif); font-size: 19px; margin: 0 0 8px; }
+.finding p { margin: 0 0 8px; }
+.finding p:last-child { margin-bottom: 0; }
+pre { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 16px; overflow-x: auto; }
+pre code { background: none; padding: 0; }
+code { font-family: ui-monospace, monospace; font-size: 13px; background: var(--tag-bg); padding: 1px 5px; border-radius: 3px; }
+@media print {
+  body { background: #fff; color: #000; }
+  .summary, .finding, table { border-color: #ccc; }
+  .finding { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="kind">Task Breakdown</div>
+    <h1>Add CSV Export to the Reports Page</h1>
+    <div class="meta">6 steps · Written 2026-12-04</div>
+  </header>
+
+  <section>
+    <h2>Summary</h2>
+    <div class="summary">
+      <p>Sample summary. State what is being built, how it is split into steps, and the order that gets something working earliest.</p>
+      <p>Sample second paragraph. State the riskiest step and the open questions that must be answered first.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Assumptions and Open Questions</h2>
+    <table>
+      <tr><th>Item</th><th>Type</th><th>Detail</th></tr>
+      <tr><td>Maximum export size</td><td>Open question</td><td>Sample question that changes the plan depending on the answer.</td></tr>
+      <tr><td>Existing reports query can be reused</td><td>Assumption</td><td>Sample assumption, with the file it was based on.</td></tr>
+    </table>
+  </section>
+
+  <section>
+    <h2>Steps</h2>
+    <table>
+      <tr><th class="num">#</th><th>Step</th><th>Size</th><th>Depends on</th></tr>
+      <tr><td class="num">1</td><td>Sample first step</td><td>S</td><td>-</td></tr>
+      <tr><td class="num">2</td><td>Sample second step</td><td>M</td><td>1</td></tr>
+    </table>
+    <div class="finding">
+      <h3>1. Sample first step</h3>
+      <p><strong>Outcome:</strong> what is true when this step is done, and is shippable on its own.</p>
+      <p><strong>Where:</strong> <code>src/reports/export.ts</code>, <code>src/routes/reports.ts</code></p>
+      <p><strong>How to verify:</strong> a concrete check, such as a command or an action to perform.</p>
+    </div>
+    <div class="finding">
+      <h3>2. Sample second step</h3>
+      <p><strong>Outcome:</strong> what is true when this step is done.</p>
+      <p><strong>Where:</strong> files or areas likely to change.</p>
+      <p><strong>How to verify:</strong> a concrete check.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Risks</h2>
+    <table>
+      <tr><th>Risk</th><th>Affects step</th><th>Mitigation</th></tr>
+      <tr><td>Sample risk</td><td class="num">2</td><td>Sample mitigation</td></tr>
+    </table>
+  </section>
+
+  <section>
+    <h2>Out of Scope</h2>
+    <ol class="reading">
+      <li>Sample item that is deliberately not part of this work.</li>
+    </ol>
+  </section>
+</main>
+</body>
+</html>
