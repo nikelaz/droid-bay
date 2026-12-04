@@ -11,7 +11,7 @@ Find a query in the codebase, analyze how PostgreSQL executes it, and report wha
 
 1. Locate the query the user names. If it is built by an ORM or query builder, work out the actual SQL that is sent. Note how it is called: once per request, in a loop, or in a batch.
 2. Read the schema for the tables involved from the migrations or schema definition.
-3. Ask for a database connection, such as a `DATABASE_URL` in the environment. Do not read credentials from `.env` files yourself. Only use a local or staging database the user has named, never production, and never real customer data.
+3. Ask for a database connection, such as a `DATABASE_URL` in the environment. Do not read credentials from `.env` files yourself. Only use a local or staging database the user has named, never production, and never real user or personal data.
 4. Choose realistic parameters and data volume. Ask the user if you cannot tell what is representative.
 5. Run `EXPLAIN (ANALYZE, BUFFERS)` on the query.
 6. Analyze the plan for:

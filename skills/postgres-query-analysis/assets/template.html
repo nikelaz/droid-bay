@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>getPaymentsByAccount</title>
+<title>getBooksByAuthor</title>
 <style>
 :root {
   --bg: #1d2021;
@@ -99,7 +99,7 @@ code { font-family: ui-monospace, monospace; font-size: 13px; background: var(--
 <main>
   <header>
     <div class="kind">Query Analysis Report</div>
-    <h1>getPaymentsByAccount</h1>
+    <h1>getBooksByAuthor</h1>
     <div class="meta">Database: staging · PostgreSQL 16 · Analyzed 2026-12-04 14:30</div>
   </header>
 
@@ -113,11 +113,11 @@ code { font-family: ui-monospace, monospace; font-size: 13px; background: var(--
 
   <section>
     <h2>Query</h2>
-    <p>Defined at <code>src/payments/repository.js:42</code>. Called once per request.</p>
-    <pre><code>SELECT id, amount, status
-FROM payments
-WHERE account_id = $1
-ORDER BY created_at DESC
+    <p>Defined at <code>src/catalog/repository.js:42</code>. Called once per request.</p>
+    <pre><code>SELECT id, title, published_at
+FROM books
+WHERE author_id = $1
+ORDER BY published_at DESC
 LIMIT 50;</code></pre>
     <p>Sample parameters and data volume used for the analysis.</p>
   </section>
@@ -126,7 +126,7 @@ LIMIT 50;</code></pre>
     <h2>Plan Breakdown</h2>
     <table>
       <tr><th>Step</th><th>What it means</th><th class="num">Time</th><th class="num">Rows (est / actual)</th><th class="num">Share</th></tr>
-      <tr><td>Seq Scan on payments</td><td>Reads every row of the table, one by one, to find the matching ones. Like reading a whole book to find one page.</td><td class="num">88 ms</td><td class="num">1,000 / 412,000</td><td class="num">91%</td></tr>
+      <tr><td>Seq Scan on books</td><td>Reads every row of the table, one by one, to find the matching ones. Like reading a whole book to find one page.</td><td class="num">88 ms</td><td class="num">1,000 / 412,000</td><td class="num">91%</td></tr>
       <tr><td>Sort</td><td>Puts the matching rows in order by date.</td><td class="num">8 ms</td><td class="num">50 / 50</td><td class="num">8%</td></tr>
     </table>
   </section>
