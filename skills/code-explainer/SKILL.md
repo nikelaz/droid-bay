@@ -9,7 +9,7 @@ Explain a codebase, subsystem or piece of code in an HTML report.
 
 ## Workflow
 
-1. Ask what to explain (a repository path, a directory, a file, or a named subsystem such as "the login flow") and where to save the report. If the user has not said, ask before proceeding.
+1. Ask what to explain (a repository path, a directory, a file, or a named subsystem such as "the login flow"). Save the report to the folder the user specifies, or to `~/Downloads` by default.
 2. Survey first: the directory layout, README and docs, manifests and dependency files, entry points, build and run scripts, and recent `git log`. For a subsystem, find its entry points and follow the calls outward.
 3. Read the actual code for each main component before describing it. Never describe a component from its name or file path alone.
 4. Identify the main components, how they communicate, where data and state live, and the most important flow from start to finish.

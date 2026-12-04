@@ -9,7 +9,7 @@ Load test a REST API endpoint with k6 and produce an HTML report.
 
 ## Workflow
 
-1. Ask which endpoint (method, URL, auth, example payload) to test and where to save the report. If the user has not said, ask before proceeding.
+1. Ask which endpoint (method, URL, auth, example payload) to test. Save the report to the folder the user specifies, or to `~/Downloads` by default.
 2. Confirm the target before sending any traffic. Only test a local or staging target the user has explicitly named. Never test production. Use synthetic data only; never real user or personal data.
 3. Ask for the performance goals (for example p95 latency, error rate, expected requests per second). If there are none, propose reasonable thresholds and get the user's agreement.
 4. Write a k6 script with the thresholds built in, and save it next to the report.

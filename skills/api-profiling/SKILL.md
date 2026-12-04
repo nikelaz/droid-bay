@@ -9,7 +9,7 @@ Profile a REST API endpoint end-to-end and produce an HTML report.
 
 ## Workflow
 
-1. Ask which endpoint to profile and where to save the report. If the user has not said, ask before proceeding.
+1. Ask which endpoint to profile. Save the report to the folder the user specifies, or to `~/Downloads` by default.
 2. Confirm the target before sending any traffic. Profile a local or staging instance the user has named, never production, using synthetic data only.
 3. Measure a baseline latency for the endpoint under a steady, realistic load before changing anything.
 4. Trace one request through every layer: HTTP handling, business logic, database queries, outbound calls and serialization. Use the project's existing tracing (such as OpenTelemetry) if there is any; otherwise add timing around each layer temporarily.

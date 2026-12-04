@@ -11,7 +11,7 @@ Research a topic and produce an annotated bibliography in HTML.
 
 1. If you have no web search or page fetching tool, tell the user and stop. Never write a bibliography from memory.
 2. Get the topic and focus from the user if they are not clear.
-3. Ask where to save the bibliography (directory and file name) if the user has not said. If a file already exists at that path, ask before overwriting it.
+3. Save the bibliography to the directory the user specifies, or to `~/Downloads` by default; choose a descriptive file name if none is given. If a file already exists at that path, ask before overwriting it.
 4. Search the web with differently worded queries and read the pages you intend to cite.
 5. Select authoritative, relevant sources. Mix source types where they add real insight.
 6. Write the HTML file to the chosen path and tell the user where it is.

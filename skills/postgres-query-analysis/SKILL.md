@@ -36,7 +36,7 @@ If no database is available, read the SQL and schema and suggest likely problems
 
 ## Report
 
-For a quick question such as whether a query is indexed, answer inline. For a full analysis, ask where to save the report, then use `assets/template.html` (in this skill's directory) as the template. Copy it and replace only the sample content; do not change the CSS, fonts, colors, or structure.
+For a quick question such as whether a query is indexed, answer inline. For a full analysis, save the report to the folder the user specifies (default `~/Downloads`), then use `assets/template.html` (in this skill's directory) as the template. Copy it and replace only the sample content; do not change the CSS, fonts, colors, or structure.
 
 * Summary: what the query does, how long it takes, and the main problem in plain language.
 * Assume the reader is not a PostgreSQL expert. Explain every plan step, finding and technical term in plain language, with an everyday analogy where it helps.

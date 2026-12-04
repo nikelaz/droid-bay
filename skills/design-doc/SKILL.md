@@ -9,7 +9,7 @@ Write a design document as an HTML report that compares real options and recomme
 
 ## Workflow
 
-1. Ask what the decision or design is about and where to save the document. If the user has not said, ask before proceeding.
+1. Ask what the decision or design is about. Save the document to the folder the user specifies, or to `~/Downloads` by default.
 2. Read the relevant code, docs and configuration first, so the document is grounded in the actual system. Skip this if there is no existing system.
 3. Ask the user about the goals, constraints and non-goals that you cannot find yourself. Do not guess requirements.
 4. Identify at least two realistic options, including doing nothing or keeping the current approach when that is viable. Do not include options you would not seriously consider.

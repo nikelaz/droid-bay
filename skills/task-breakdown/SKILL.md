@@ -9,7 +9,7 @@ Turn a feature or ticket into an ordered list of small steps, written up as an H
 
 ## Workflow
 
-1. Ask what to break down and where to save the plan. If the user has not said, ask before proceeding.
+1. Ask what to break down. Save the plan to the folder the user specifies, or to `~/Downloads` by default.
 2. Read the relevant code to understand what exists, what can be reused and where changes would land.
 3. Ask about anything in the requirements that is ambiguous and would change the plan. Do not guess; list what is still unanswered as open questions.
 4. Split the work into steps that are each small, independently shippable and verifiable. Order them so something works end-to-end as early as possible, and the riskiest or most uncertain step comes early.
