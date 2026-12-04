@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sample Topic: Effects of Sleep on Memory Consolidation</title>
+<style>
+:root {
+  --bg: #1d2021;
+  --surface: #282828;
+  --text: #ebdbb2;
+  --muted: #bdae93;
+  --border: #504945;
+  --accent: #83a598;
+  --kind: #fe8019;
+  --tag-bg: #3c3836;
+  --serif: ui-serif, serif;
+  --sans: system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.65;
+}
+main {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 56px 24px 96px;
+}
+header { margin-bottom: 40px; }
+.kind {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--kind);
+}
+h1 {
+  font-family: var(--serif);
+  font-size: 36px;
+  line-height: 1.2;
+  margin: 8px 0 12px;
+}
+.meta { color: var(--muted); font-size: 14px; }
+h2 {
+  font-family: var(--serif);
+  font-size: 24px;
+  margin: 48px 0 16px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+}
+.summary {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--accent);
+  border-radius: 6px;
+  padding: 8px 24px;
+}
+.summary p { margin: 16px 0; }
+ol.sources { list-style: none; counter-reset: source; margin: 0; padding: 0; }
+.source {
+  counter-increment: source;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 20px 24px;
+  margin-bottom: 16px;
+}
+.source h3 {
+  font-family: var(--serif);
+  font-size: 19px;
+  line-height: 1.35;
+  margin: 0 0 6px;
+}
+.source h3::before {
+  content: counter(source) ". ";
+  color: var(--muted);
+}
+.source h3 a { color: var(--accent); text-decoration: none; }
+.source h3 a:hover { text-decoration: underline; }
+.source .byline { color: var(--muted); font-size: 14px; margin: 0 0 12px; }
+.source p.annotation { margin: 0; }
+.note {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--tag-bg);
+  color: var(--muted);
+  font-size: 12px;
+}
+@media print {
+  body { background: #fff; color: #000; }
+  .summary, .source { border-color: #ccc; break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="kind">Annotated Bibliography</div>
+    <h1>Effects of Sleep on Memory Consolidation</h1>
+    <div class="meta">4 sources · Generated 2026-12-04</div>
+  </header>
+
+  <section>
+    <h2>Summary</h2>
+    <div class="summary">
+      <p>Sample summary paragraph. State what the research found overall, claiming only what the listed sources support.</p>
+      <p>Sample second paragraph. Note where sources disagree and where the evidence is thin.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Sources</h2>
+    <ol class="sources">
+      <li class="source">
+        <h3><a href="https://example.org/paper-one">Sample Title of the Most Relevant Source</a></h3>
+        <p class="byline">A. Author, B. Author · 2021 · Journal of Sample Studies</p>
+        <p class="annotation">Sample annotation. What the source contains that is relevant to the topic, its key claims, and why it was selected.</p>
+      </li>
+      <li class="source">
+        <h3><a href="https://example.org/paper-two">Sample Title of a Partially Read Source</a></h3>
+        <p class="byline">C. Author · 2019 · Sample Conference</p>
+        <p class="annotation">Sample annotation for a source whose full text was not available.</p>
+        <span class="note">Only the abstract was available</span>
+      </li>
+    </ol>
+  </section>
+</main>
+</body>
+</html>

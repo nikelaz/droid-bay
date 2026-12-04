@@ -9,28 +9,28 @@ Research a topic and produce an annotated bibliography in HTML.
 
 ## Workflow
 
-1. Ask the user where to save the bibliography (directory and file name) if they have not said. Do not proceed until you have a path.
-2. Clarify the topic and focus if they are ambiguous. Ask at most a couple of short questions.
-3. Search the web with several differently worded queries. Open the promising pages and read them; do not annotate a source from its title or snippet alone.
-4. Select 6-12 sources unless the topic genuinely supports fewer. Prefer authoritative, primary and recent sources, and mix source types: official documentation, reputable articles, books, reports, talks, forums and blogs where they add real insight.
-5. Write the HTML file to the chosen path and tell the user where it is.
+1. If you have no web search or page fetching tool, tell the user and stop. Never write a bibliography from memory.
+2. Get the topic and focus from the user if they are not clear.
+3. Ask where to save the bibliography (directory and file name) if the user has not said. If a file already exists at that path, ask before overwriting it.
+4. Search the web with differently worded queries and read the pages you intend to cite.
+5. Select authoritative, relevant sources. Mix source types where they add real insight.
+6. Write the HTML file to the chosen path and tell the user where it is.
 
 ## Source rules
 
-* Every source must be real and verified by reading it. Never invent sources, authors, dates or URLs.
-* Include a working URL, and author and date when available.
+* Every source must be real. Fetch each URL and confirm it loads and matches the title, author and date you cite. Drop any source that fails.
+* Take title, author and date from the page itself, never from memory.
 * Drop sources that do not actually discuss the topic.
+* If you could only read part of a source (paywall, abstract only), say so in its annotation.
 
 ## Output
 
-A single self-contained HTML file (inline CSS, no external assets, readable without JavaScript) with:
+Use `assets/template.html` (in this skill's directory) as the template for every bibliography. Copy it and replace only the sample content; do not change the CSS, fonts, colors, or structure.
 
-1. **Title** - the research topic.
-2. **Summary** - at the top, a few paragraphs on what the research found overall: main findings, points of agreement and disagreement, gaps, and which sources matter most.
-3. **Annotated bibliography** - one entry per source, each with:
-   * Title as a link to the URL
-   * Authors, publisher or site, and date
-   * Source type
-   * Annotation of 2-4 sentences on what the source contains that is relevant to the topic, its key claims, and why it was selected
+* Page title, `<h1>` and `<title>`: the research topic.
+* Meta line: number of sources and today's date.
+* Summary: at the top, what the research found overall. Claim only what the listed sources support, note where they disagree, and note where the evidence is thin. One `<p>` per paragraph.
+* Sources: one `<li class="source">` per source, ordered by relevance to the topic. Title links to the URL; the byline holds authors or publisher, and date; the annotation explains what the source contains that is relevant to the topic, its key claims, and why it was selected, keeping what the source says separate from your judgment of it.
+* If you could only read part of a source, add `<span class="note">` with a short explanation, as in the template. Omit it otherwise.
 
 Escape all text properly so the HTML is valid.

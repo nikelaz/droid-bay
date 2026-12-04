@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GET /api/v1/payments</title>
+<style>
+:root {
+  --bg: #1d2021;
+  --surface: #282828;
+  --text: #ebdbb2;
+  --muted: #bdae93;
+  --border: #504945;
+  --accent: #83a598;
+  --kind: #fe8019;
+  --tag-bg: #3c3836;
+  --serif: ui-serif, serif;
+  --sans: system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.65;
+}
+main {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 56px 24px 96px;
+}
+header { margin-bottom: 40px; }
+.kind {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--kind);
+}
+h1 {
+  font-family: var(--serif);
+  font-size: 36px;
+  line-height: 1.2;
+  margin: 8px 0 12px;
+}
+.meta { color: var(--muted); font-size: 14px; }
+h2 {
+  font-family: var(--serif);
+  font-size: 24px;
+  margin: 48px 0 16px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+}
+.summary {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--accent);
+  border-radius: 6px;
+  padding: 8px 24px;
+}
+.summary p { margin: 16px 0; }
+ol.sources { list-style: none; counter-reset: source; margin: 0; padding: 0; }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  font-size: 14px;
+  margin: 16px 0;
+}
+th, td { text-align: left; padding: 8px 12px; border-bottom: 1px solid var(--border); }
+th { color: var(--muted); font-weight: 600; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+.pass { color: #b8bb26; font-weight: 600; }
+.fail { color: #fb4934; font-weight: 600; }
+.finding {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 20px 24px;
+  margin-bottom: 16px;
+}
+.finding h3 { font-family: var(--serif); font-size: 19px; margin: 0 0 8px; }
+.finding p { margin: 0 0 8px; }
+.finding p:last-child { margin-bottom: 0; }
+code { font-family: ui-monospace, monospace; font-size: 13px; background: var(--tag-bg); padding: 1px 5px; border-radius: 3px; }
+@media print {
+  body { background: #fff; color: #000; }
+  .summary, .finding, table { border-color: #ccc; }
+  .finding { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="kind">Load Test Report</div>
+    <h1>GET /api/v1/payments</h1>
+    <div class="meta">Target: https://staging.example.org · Tool: k6 · Run 2026-12-04 14:30</div>
+  </header>
+
+  <section>
+    <h2>Summary</h2>
+    <div class="summary">
+      <p>Sample verdict. State whether the endpoint met its thresholds, the headline numbers (p95 latency, error rate, peak throughput), and the point at which it started to degrade.</p>
+      <p>Sample second paragraph. State the most likely bottleneck, if the data shows one, and how it compares with the previous baseline.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Test Setup</h2>
+    <table>
+      <tr><th>Stage</th><th class="num">Virtual users</th><th class="num">Duration</th><th>Purpose</th></tr>
+      <tr><td>Smoke</td><td class="num">1</td><td class="num">30s</td><td>Verify the script and endpoint work</td></tr>
+      <tr><td>Load</td><td class="num">50</td><td class="num">5m</td><td>Expected traffic</td></tr>
+      <tr><td>Stress</td><td class="num">50 → 400</td><td class="num">10m</td><td>Find the breaking point</td></tr>
+    </table>
+    <p>Sample notes on the test data, authentication and environment.</p>
+  </section>
+
+  <section>
+    <h2>Results</h2>
+    <table>
+      <tr><th>Stage</th><th class="num">Requests/s</th><th class="num">p50</th><th class="num">p95</th><th class="num">p99</th><th class="num">Errors</th></tr>
+      <tr><td>Load</td><td class="num">420</td><td class="num">38 ms</td><td class="num">112 ms</td><td class="num">240 ms</td><td class="num">0.0%</td></tr>
+      <tr><td>Stress</td><td class="num">910</td><td class="num">210 ms</td><td class="num">1.4 s</td><td class="num">3.1 s</td><td class="num">4.2%</td></tr>
+    </table>
+    <h2>Thresholds</h2>
+    <table>
+      <tr><th>Threshold</th><th class="num">Target</th><th class="num">Actual</th><th>Result</th></tr>
+      <tr><td>p95 latency (load)</td><td class="num">&lt; 200 ms</td><td class="num">112 ms</td><td class="pass">Pass</td></tr>
+      <tr><td>Error rate (load)</td><td class="num">&lt; 1%</td><td class="num">0.0%</td><td class="pass">Pass</td></tr>
+      <tr><td>Error rate (stress)</td><td class="num">&lt; 1%</td><td class="num">4.2%</td><td class="fail">Fail</td></tr>
+    </table>
+  </section>
+
+  <section>
+    <h2>Observations</h2>
+    <div class="finding">
+      <h3>Sample observation</h3>
+      <p>What the data shows, with the numbers that support it.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Recommendations</h2>
+    <div class="finding">
+      <h3>Sample recommendation</h3>
+      <p>What to investigate or change next, and why. Point to the api-profiling skill for finding the cause.</p>
+    </div>
+  </section>
+
+</main>
+</body>
+</html>

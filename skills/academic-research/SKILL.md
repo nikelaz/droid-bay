@@ -9,28 +9,28 @@ Research a topic using only academic sources and produce an annotated bibliograp
 
 ## Workflow
 
-1. Ask the user where to save the bibliography (directory and file name) if they have not said. Do not proceed until you have a path.
-2. Clarify the topic and focus if they are ambiguous. Ask at most a couple of short questions.
-3. Search academic sources only: Google Scholar, Semantic Scholar, arXiv and other preprint servers, PubMed, JSTOR, DOAJ, publisher sites, university repositories, DBLP and similar. Use several differently worded queries, and follow citations from strong papers. Open each candidate and read at least its abstract; do not annotate from a title alone.
-4. Select 6-12 sources unless the topic genuinely supports fewer. Allowed: peer-reviewed papers, conference papers, preprints (label them as such), theses, scholarly books and book chapters, systematic reviews and surveys. Not allowed: blogs, news, forums, Wikipedia, marketing pages, general web articles. Prefer highly cited, recent and survey works, and cover foundational as well as current work.
-5. Write the HTML file to the chosen path and tell the user where it is.
+1. If you have no web search or page fetching tool, tell the user and stop. Never write a bibliography from memory.
+2. Get the topic and focus from the user if they are not clear.
+3. Ask where to save the bibliography (directory and file name) if the user has not said. If a file already exists at that path, ask before overwriting it.
+4. Search academic sources only, with differently worded queries, and read at least the abstract of each source you intend to cite.
+5. Select relevant academic sources: peer-reviewed papers, preprints (label them as such), theses and scholarly books. Do not use blogs, news, forums, Wikipedia or general web pages.
+6. Write the HTML file to the chosen path and tell the user where it is.
 
 ## Source rules
 
-* Every source must be real and verified by reading it. Never invent sources, authors, dates or URLs.
-* Include authors, year, venue (journal or conference) and DOI or a working URL.
+* Every source must be real. Fetch each URL or DOI and confirm it loads and matches the title, author and date you cite. Drop any source that fails.
+* Take title, authors, year and venue from the page, the DOI record or Crossref, never from memory.
 * Drop sources that do not actually discuss the topic.
+* If you could only read part of a source (paywall, abstract only), say so in its annotation.
 
 ## Output
 
-A single self-contained HTML file (inline CSS, no external assets, readable without JavaScript) with:
+Use `assets/template.html` (in this skill's directory) as the template for every bibliography. Copy it and replace only the sample content; do not change the CSS, fonts, colors, or structure.
 
-1. **Title** - the research topic.
-2. **Summary** - at the top, a few paragraphs on what the research found overall: main findings, points of agreement and disagreement, gaps, and which sources matter most.
-3. **Annotated bibliography** - one entry per source, each with:
-   * Title as a link to the DOI or URL
-   * Authors, year, and venue
-   * Source type (journal article, conference paper, preprint, survey, thesis, book)
-   * Annotation of 2-4 sentences on what the source contains that is relevant to the topic, its key claims, and why it was selected
+* Page title, `<h1>` and `<title>`: the research topic.
+* Meta line: number of sources and today's date.
+* Summary: at the top, what the research found overall. Claim only what the listed sources support, note where they disagree, and note where the evidence is thin. One `<p>` per paragraph.
+* Sources: one `<li class="source">` per source, ordered by relevance to the topic. Title links to the DOI or URL; the byline holds authors, year and venue; the annotation explains what the source contains that is relevant to the topic, its key claims, and why it was selected, keeping what the source says separate from your judgment of it.
+* If you could only read part of a source, add `<span class="note">` with a short explanation, as in the template. Omit it otherwise.
 
 Escape all text properly so the HTML is valid.

@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GET /api/v1/payments</title>
+<style>
+:root {
+  --bg: #1d2021;
+  --surface: #282828;
+  --text: #ebdbb2;
+  --muted: #bdae93;
+  --border: #504945;
+  --accent: #83a598;
+  --kind: #fe8019;
+  --tag-bg: #3c3836;
+  --serif: ui-serif, serif;
+  --sans: system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.65;
+}
+main {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 56px 24px 96px;
+}
+header { margin-bottom: 40px; }
+.kind {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--kind);
+}
+h1 {
+  font-family: var(--serif);
+  font-size: 36px;
+  line-height: 1.2;
+  margin: 8px 0 12px;
+}
+.meta { color: var(--muted); font-size: 14px; }
+h2 {
+  font-family: var(--serif);
+  font-size: 24px;
+  margin: 48px 0 16px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+}
+.summary {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--accent);
+  border-radius: 6px;
+  padding: 8px 24px;
+}
+.summary p { margin: 16px 0; }
+ol.sources { list-style: none; counter-reset: source; margin: 0; padding: 0; }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  font-size: 14px;
+  margin: 16px 0;
+}
+th, td { text-align: left; padding: 8px 12px; border-bottom: 1px solid var(--border); }
+th { color: var(--muted); font-weight: 600; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+.pass { color: #b8bb26; font-weight: 600; }
+.fail { color: #fb4934; font-weight: 600; }
+.finding {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 20px 24px;
+  margin-bottom: 16px;
+}
+.finding h3 { font-family: var(--serif); font-size: 19px; margin: 0 0 8px; }
+.finding p { margin: 0 0 8px; }
+.finding p:last-child { margin-bottom: 0; }
+code { font-family: ui-monospace, monospace; font-size: 13px; background: var(--tag-bg); padding: 1px 5px; border-radius: 3px; }
+@media print {
+  body { background: #fff; color: #000; }
+  .summary, .finding, table { border-color: #ccc; }
+  .finding { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="kind">Profiling Report</div>
+    <h1>GET /api/v1/payments</h1>
+    <div class="meta">Target: local · Node 22 · Profiled 2026-12-04 14:30</div>
+  </header>
+
+  <section>
+    <h2>Summary</h2>
+    <div class="summary">
+      <p>Sample summary. State where the request spends its time, which layer dominates, and the one or two changes with the biggest measured effect.</p>
+      <p>Sample second paragraph. State what was ruled out and what remains uncertain.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Request Breakdown</h2>
+    <table>
+      <tr><th>Layer</th><th class="num">Time</th><th class="num">Share</th></tr>
+      <tr><td>HTTP handling and validation</td><td class="num">3 ms</td><td class="num">3%</td></tr>
+      <tr><td>Business logic</td><td class="num">9 ms</td><td class="num">8%</td></tr>
+      <tr><td>Database queries</td><td class="num">88 ms</td><td class="num">79%</td></tr>
+      <tr><td>Outbound calls</td><td class="num">8 ms</td><td class="num">7%</td></tr>
+      <tr><td>Serialization</td><td class="num">3 ms</td><td class="num">3%</td></tr>
+    </table>
+  </section>
+
+  <section>
+    <h2>Findings</h2>
+    <div class="finding">
+      <h3>1. Sample finding, ranked by impact</h3>
+      <p>What was found, with evidence such as a flamegraph hotspot, a trace span or a <code>EXPLAIN</code> plan.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Changes Measured</h2>
+    <table>
+      <tr><th>Change</th><th class="num">Before (p95)</th><th class="num">After (p95)</th><th>Kept</th></tr>
+      <tr><td>Sample change</td><td class="num">112 ms</td><td class="num">41 ms</td><td class="pass">Yes</td></tr>
+    </table>
+  </section>
+
+  <section>
+    <h2>Recommendations</h2>
+    <div class="finding">
+      <h3>Sample recommendation</h3>
+      <p>What to do next, ordered by expected impact.</p>
+    </div>
+  </section>
+
+</main>
+</body>
+</html>
